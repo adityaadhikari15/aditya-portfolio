@@ -1,57 +1,63 @@
-import { useEffect, useState } from "react";
+import { SectionHeading } from "@/components/section-heading/section-heading";
+import Link from "next/link";
 import ComponentStyles from "./my-projects.module.scss";
-import { Projects } from "./projects-list";
-export const MyProjects = () => {
-  const [tabIndex, setTabSelect] = useState<number>(0);
+import { Gallery } from "./gallery";
+import { LiveSite } from "./live-site";
+import { Project, Projects } from "./projects-list";
 
-  const onTabSelect = (index: number) => {
-    setTabSelect(index);
-  };
-  return (
-    <div className={ComponentStyles.my_projects}>
-      <div className={ComponentStyles.projects_list}>
-        <h2 className="numbered-heading">
-          <span>04.</span> Things That I&apos;ve Build
-        </h2>
-        <div>
-          <ul>
-            {Projects.map((elem) => {
-              return (
-                <>
-                  <li key={elem.name} className={ComponentStyles.project}>
-                    <img
-                      src={elem.image}
-                      className={ComponentStyles.image_display_md}
-                    />
-                    <div>
-                      <h3>{elem.name}</h3>
-                      <h6>{elem.company}</h6>
-                      <img
-                        src={elem.image}
-                        className={ComponentStyles.image_display_sm}
-                      />
+const Details = ({ project }: { project: Project }) => (
+  <>
+    <p className={ComponentStyles.company}>{project.company}</p>
+    <h3>
+      <Link href={`/projects/${project.slug}`}>{project.name}</Link>
+    </h3>
+    <p className={ComponentStyles.description}>{project.description}</p>
+    <ul className={ComponentStyles.techs}>
+      {project.techs.map((tech) => (
+        <li key={tech}>{tech}</li>
+      ))}
+    </ul>
+    <Link
+      className={ComponentStyles.more_link}
+      href={`/projects/${project.slug}`}
+      aria-label={`View project and stack: ${project.name}`}
+    >
+      View project and stack →
+    </Link>
+  </>
+);
 
-                      <p>{elem.description}</p>
+export const MyProjects = () => (
+  <div className={ComponentStyles.my_projects}>
+    <SectionHeading title="Work I have shipped" />
 
-                      <div className={ComponentStyles.techs}>
-                        {elem.techs.map((tech) => {
-                          return (
-                            <>
-                              <span className={ComponentStyles.tech}>
-                                {tech}
-                              </span>
-                            </>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </li>
-                </>
-              );
-            })}
-          </ul>
-        </div>
-      </div>
+    {Projects.filter((project) => project.featured).map((project) => (
+      <article key={project.name} className={ComponentStyles.featured}>
+        <Gallery project={project} />
+        <Details project={project} />
+      </article>
+    ))}
+
+    <h4 className={ComponentStyles.more_heading}>More work</h4>
+    <div className={ComponentStyles.grid}>
+      {Projects.filter((project) => !project.featured).map((project) => (
+        <article key={project.name} className={ComponentStyles.card}>
+          {project.livePreview && project.link ? (
+            <LiveSite url={project.link} title={project.name} />
+          ) : (
+            <div
+              className={`${ComponentStyles.thumb} ${
+                project.logo ? ComponentStyles.logo : ""
+              }`}
+            >
+              <img src={project.image} alt="" loading="lazy" />
+            </div>
+          )}
+          <div className={ComponentStyles.card_body}>
+            <Details project={project} />
+          </div>
+        </article>
+      ))}
     </div>
-  );
-};
+  </div>
+);

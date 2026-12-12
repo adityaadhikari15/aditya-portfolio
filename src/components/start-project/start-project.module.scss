@@ -1,0 +1,73 @@
+.form {
+  padding: 32px;
+  border-radius: 16px;
+  border: 1px solid var(--lightest-navy);
+  background: #112240;
+  label {
+    display: block;
+    margin-bottom: 16px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  input,
+  textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--lightest-navy);
+    background: #0a192f;
+    color: var(--lightest-slate);
+    font-weight: 400;
+    &:focus {
+      outline: 2px solid var(--primary-color);
+    }
+  }
+  @media (max-width: 640px) {
+    padding: 20px;
+  }
+}
+
+.choice {
+  margin-bottom: 20px;
+  legend {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    float: none;
+  }
+  button {
+    margin: 0 8px 8px 0;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--lightest-navy);
+    background: transparent;
+    color: var(--light-slate);
+    font-size: 14px;
+    &:hover {
+      border-color: var(--primary-color);
+    }
+    &[aria-pressed="true"] {
+      border-color: var(--primary-color);
+      background: #64ffda1a;
+      color: var(--primary-color);
+    }
+  }
+}
+
+.send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.other {
+  margin: 20px 0 0;
+  font-size: 14px;
+  color: var(--slate);
+  a {
+    color: var(--primary-color);
+  }
+}

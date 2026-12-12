@@ -11,13 +11,13 @@ import "primeicons/primeicons.css";
 
 import "@styles/global.scss";
 import Head from "next/head";
+import Link from "next/link";
 import Script from "next/script";
 
 export default function App({ Component, pageProps }: AppProps) {
-  const metaDesc = `Aditya Adhikari is a frontend engineer, with over 6+ years of experience, 
-  who specializes in building exceptional digital experiences.`;
+  const metaDesc = `Aditya Adhikari is a full-stack developer with 10+ years as a developer and 5+ years full-stack, who builds with AI, Claude Code and automation flows.`;
   const metaTitle = `Aditya Adhikari`;
-  const metaImage = `assets/images/logo.svg`;
+  const metaImage = `/assets/images/logo.svg`;
   const url = `https://adityaadhikari.in/`;
 
   const openResume = () => {
@@ -29,7 +29,7 @@ export default function App({ Component, pageProps }: AppProps) {
   };
 
   return (
-    <div className="h-100">
+    <div>
       <Script
         src="https://www.googletagmanager.com/gtag/js?id=G-K91VK80KTT"
         strategy="afterInteractive"
@@ -43,7 +43,7 @@ export default function App({ Component, pageProps }: AppProps) {
         `}
       </Script>
       <Head>
-        <title>Aditya Adhikari - I build things for the web.</title>
+        <title>Aditya Adhikari - Full-stack developer</title>
         <link rel="shortcut icon" href={metaImage} type="image/x-icon"></link>
         <meta name="image" content="assets/images/og.png" />
         <meta name="description" content={metaDesc} />
@@ -59,15 +59,38 @@ export default function App({ Component, pageProps }: AppProps) {
       <header>
         <nav>
           <div>
-            <img src="/assets/images/main-logo.svg" width={40} />
+            <Link href="/">
+              <img
+                src="/assets/images/main-logo.svg"
+                width={40}
+                alt="Aditya Adhikari"
+              />
+            </Link>
           </div>
-          <div>
+          <div className="nav-actions">
+            <Link href="/#services">Services</Link>
+            <Link href="/#my_projects">Work</Link>
+            <Link href="/#clients">Reviews</Link>
+            <Link href="/#experience">Experience</Link>
+            <a
+              className="nav-upwork"
+              href="https://www.upwork.com/freelancers/adityaadhikari"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="My Upwork profile"
+            >
+              <img src="/assets/images/upwork.svg" width={18} alt="" />
+              Upwork
+            </a>
             <button
               className="button--primary mt-0  px-3 py-1 fs-13px"
               onClick={openResume}
             >
               <i className="pi pi-download mr-8px "></i>Resume
             </button>
+            <Link className="nav-hire" href="/#hire_me">
+              Hire me
+            </Link>
             {/* <button className="button--primary fs-13px mt-0  px-3 py-1">
               Resume
             </button> */}
@@ -130,7 +153,7 @@ export default function App({ Component, pageProps }: AppProps) {
               </li>
               <li>
                 <a
-                  href="https://www.upwork.com/freelancers/adityaadhikari?s=1110580755057594368"
+                  href="https://www.upwork.com/freelancers/adityaadhikari"
                   aria-label="Upwork"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -140,35 +163,8 @@ export default function App({ Component, pageProps }: AppProps) {
               </li>
             </ul>
           </div>
-          <div className="center text-center">
-            <div>
-              <div className="font-mono fs-12px">
-                Designed & Built by Aditya Adhikari.
-              </div>
-              <div className="font-mono fs-12px">
-                This website is delpoyed on vercel.
-              </div>
-              <div className="font-mono fs-12px">
-                This website is built using three important ingredients
-              </div>
-            </div>
-          </div>
-
-          <div className="center mt-5 mb-16px">
-            <div>
-              <div>
-                <span className="footer-card text-black">
-                  <img src="/assets/images/nextjs.svg" width={20} /> Nextjs
-                </span>
-                &nbsp;
-                <span className="footer-card text-black">
-                  <img src="/assets/images/sass.svg" width={20} /> Sass
-                </span>
-                &nbsp;
-                <span className="footer-card text-black">❤️ Love</span>
-              </div>
-              <div className="text-center"> </div>
-            </div>
+          <div className="text-center font-mono fs-12px">
+            Designed & Built by Aditya Adhikari · Next.js and Sass
           </div>
         </footer>
       </main>
@@ -224,7 +220,7 @@ export default function App({ Component, pageProps }: AppProps) {
           <li>
             <a
               href="https://www.upwork.com/freelancers/adityaadhikari"
-              aria-label="Codepen"
+              aria-label="Upwork"
               target="_blank"
               rel="noopener noreferrer"
             >

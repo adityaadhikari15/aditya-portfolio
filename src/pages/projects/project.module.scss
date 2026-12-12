@@ -1,0 +1,113 @@
+.project {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 0;
+
+  .back {
+    color: var(--primary-color);
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .company {
+    margin: 32px 0 4px;
+    color: var(--primary-color);
+    font-family: monospace;
+    font-size: 13px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    margin: 48px 0 16px;
+    color: var(--lightest-slate);
+    font-size: 22px;
+  }
+
+  .gallery {
+    margin-top: 32px;
+  }
+
+  .built li {
+    position: relative;
+    margin-bottom: 8px;
+    padding-left: 24px;
+    color: var(--light-slate);
+    font-size: 15px;
+    &::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--primary-color);
+    }
+  }
+
+  .role {
+    margin-bottom: 12px;
+    color: var(--primary-color);
+    font-size: 14px;
+  }
+
+  .parts {
+    display: grid;
+    gap: 16px;
+    section {
+      max-width: none;
+      margin: 0;
+      padding: 20px;
+      border: 1px solid var(--lightest-navy);
+      border-radius: 12px;
+      background: #112240;
+    }
+    h3 {
+      color: var(--lightest-slate);
+      font-size: 17px;
+      font-weight: 600;
+    }
+    p {
+      color: var(--light-slate);
+      font-size: 14px;
+    }
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 0;
+    }
+    li {
+      padding: 2px 10px;
+      border-radius: 50px;
+      background: rgba(100, 255, 218, 0.1);
+      color: var(--primary-color);
+      font-size: 12px;
+    }
+  }
+
+  .stack {
+    div {
+      padding: 16px 0;
+      border-top: 1px solid var(--lightest-navy);
+    }
+    dt {
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    dd {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+    }
+    span {
+      padding: 2px 12px;
+      border-radius: 50px;
+      background: rgba(100, 255, 218, 0.1);
+      color: var(--primary-color);
+      font-size: 13px;
+    }
+  }
+}

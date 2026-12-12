@@ -1,0 +1,130 @@
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 6%,
+    black 94%,
+    transparent
+  );
+  &:hover .track,
+  &:focus-within .track,
+  &:focus .track {
+    animation-play-state: paused;
+  }
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 90s linear infinite;
+  ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    width: min(380px, 78vw);
+    margin-right: 24px;
+  }
+  figure {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 0;
+    padding: 32px 28px;
+    border-radius: 16px;
+    border: 1px solid var(--lightest-navy);
+    background: #112240;
+  }
+  blockquote {
+    flex: 1;
+    font-style: italic;
+    color: var(--lightest-slate);
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    strong,
+    small {
+      display: block;
+      line-height: 1.5;
+    }
+    small {
+      color: var(--slate);
+    }
+  }
+}
+
+.mark {
+  position: absolute;
+  top: 8px;
+  right: 24px;
+  font-family: Georgia, serif;
+  font-size: 80px;
+  color: var(--lightest-navy);
+}
+
+.stars {
+  color: #f5a14a;
+  letter-spacing: 3px;
+  margin-bottom: 16px !important;
+}
+
+.verified {
+  color: var(--primary-color);
+  font-size: var(--fz-xs);
+  margin-bottom: 16px !important;
+}
+
+.avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--light-slate);
+  background: #0a192f;
+  font-weight: 700;
+}
+
+.more {
+  text-align: center;
+  margin-top: 32px;
+  a {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 999px;
+    border: 1px solid var(--lightest-slate);
+    color: var(--lightest-slate);
+    text-decoration: none;
+    &:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+// No movement for visitors who ask for less: scroll by hand instead.
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+  .track {
+    animation: none;
+    ul[aria-hidden] {
+      display: none;
+    }
+  }
+}

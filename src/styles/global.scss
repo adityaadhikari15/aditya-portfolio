@@ -32,12 +32,12 @@
 
 body {
   color: var(--base-font-color) !important;
-  overflow: scroll;
-  height: 100vh;
+  min-height: 100vh;
   font-size: 16px;
   background-color: var(--base-bg-color) !important;
   line-height: 1.8;
-  font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto,
+  font-family:
+    -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -65,7 +65,7 @@ main {
   margin: auto;
   // padding-top: 72px;
   .fillHeight {
-    padding: 0px 150px;
+    padding: 0px 100px;
   }
   @media (max-width: 1080px) {
     .fillHeight {
@@ -875,14 +875,15 @@ footer {
 header {
   position: sticky;
   // height: 75px;
-  z-index: 1;
+  z-index: 20;
   top: 0;
-  width: 100vw;
+  width: 100%;
   // height: var(--nav-scroll-height);
   transform: translateY(0px);
-  background-color: rgb(10 25 47);
+  background-color: rgba(10, 25, 47, 0.88);
+  backdrop-filter: blur(10px);
   box-shadow: 0 10px 30px -10px var(--navy-shadow);
-  padding: 16px 24px;
+  padding: 12px 24px;
   nav {
     display: flex;
     -webkit-box-pack: justify;
@@ -898,5 +899,77 @@ header {
     .button--primary {
       font-size: 14px !important;
     }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  scroll-margin-top: 80px;
+}
+
+a:focus-visible img {
+  outline: none;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  a {
+    color: var(--lightest-slate);
+    font-size: 13px;
+    text-decoration: none;
+    &:hover {
+      color: var(--primary-color);
+    }
+  }
+  a.nav-hire {
+    padding: 4px 14px;
+    border-radius: var(--border-radius);
+    background: var(--primary-color);
+    color: #0a192f;
+    font-weight: 600;
+  }
+  .nav-upwork {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  @media (max-width: 640px) {
+    gap: 14px;
+    a:not(.nav-upwork):not(.nav-hire) {
+      display: none;
+    }
+  }
+}
+
+.button--primary.button-solid {
+  background-color: var(--primary-color);
+  color: var(--base-bg-color);
+  font-weight: 600;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--primary-color) !important;
+  outline-offset: 3px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 32px;
+  h2 {
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--lightest-slate) !important;
+  }
+  p {
+    max-width: 560px;
+    margin: 8px auto 0;
+    color: var(--slate);
   }
 }

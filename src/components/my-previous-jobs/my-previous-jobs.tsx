@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/components/section-heading/section-heading";
 import { useEffect, useState } from "react";
 import ComponentStyles from "./my-previous-jobs.module.scss";
 
@@ -10,9 +11,7 @@ export const MyPreviousWorks = () => {
   return (
     <div className={ComponentStyles.my_previous_jobs}>
       <div>
-        <h2 className="numbered-heading">
-          <span>03.</span> Where I&apos;ve worked
-        </h2>
+        <SectionHeading title="Where I have worked" />
         <div className={ComponentStyles.job_tab}>
           <div className={ComponentStyles.tab_list}>
             <ul>
@@ -20,31 +19,37 @@ export const MyPreviousWorks = () => {
                 className={tabIndex === 0 ? ComponentStyles.tab_selected : ""}
                 onClick={() => onTabSelect(0)}
               >
-                Mozaic Payments
+                Yult &amp; 7Checkras
               </li>
               <li
                 className={tabIndex === 1 ? ComponentStyles.tab_selected : ""}
                 onClick={() => onTabSelect(1)}
               >
-                SmartDocs&nbsp;
-                {/* <img src="/assets/images/upwork.svg" width={15} /> */}
+                Mozaic Payments
               </li>
               <li
                 className={tabIndex === 2 ? ComponentStyles.tab_selected : ""}
                 onClick={() => onTabSelect(2)}
               >
-                Bid Betty&nbsp;
+                SmartDocs&nbsp;
                 {/* <img src="/assets/images/upwork.svg" width={15} /> */}
               </li>
               <li
                 className={tabIndex === 3 ? ComponentStyles.tab_selected : ""}
                 onClick={() => onTabSelect(3)}
               >
-                Teebeds Technologies
+                Bid Betty&nbsp;
+                {/* <img src="/assets/images/upwork.svg" width={15} /> */}
               </li>
               <li
                 className={tabIndex === 4 ? ComponentStyles.tab_selected : ""}
                 onClick={() => onTabSelect(4)}
+              >
+                Teebeds Technologies
+              </li>
+              <li
+                className={tabIndex === 5 ? ComponentStyles.tab_selected : ""}
+                onClick={() => onTabSelect(5)}
               >
                 Ideationz
               </li>
@@ -52,6 +57,31 @@ export const MyPreviousWorks = () => {
           </div>
           <div className={ComponentStyles.tab_content}>
             {tabIndex === 0 && (
+              <div>
+                <h5>
+                  <span>Sole Developer</span>
+                </h5>
+                <p className={ComponentStyles.range}>December 2025 - Present</p>
+                <div className={ComponentStyles.tab_content_job_desc}>
+                  <ul>
+                    <li>
+                      Built Jarvis Analytics, a profit-tracking product for
+                      online stores, with a BigQuery pipeline and AI chat.
+                    </li>
+                    <li>
+                      Building Yult, hotel and restaurant software, as its sole
+                      developer: Angular and Next.js apps on a NestJS API.
+                    </li>
+                    <li>
+                      Build with AI and Claude Code, set up automated flows, and
+                      put Gemini and Claude inside the products.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            )}
+
+            {tabIndex === 1 && (
               <div>
                 <h5>
                   <span>Senior Angular Developer</span>
@@ -78,7 +108,7 @@ export const MyPreviousWorks = () => {
               </div>
             )}
 
-            {tabIndex === 1 && (
+            {tabIndex === 2 && (
               <div>
                 <h5>
                   <span>Lead Angular Developer (Freelancer)</span>
@@ -107,7 +137,7 @@ export const MyPreviousWorks = () => {
               </div>
             )}
 
-            {tabIndex === 2 && (
+            {tabIndex === 3 && (
               <div>
                 <h5>
                   <span>Senior Angular Developer (Freelancer)</span>
@@ -135,7 +165,7 @@ export const MyPreviousWorks = () => {
               </div>
             )}
 
-            {tabIndex === 3 && (
+            {tabIndex === 4 && (
               <div>
                 <h5>
                   <span>Frontend Engineer</span>
@@ -169,7 +199,7 @@ export const MyPreviousWorks = () => {
               </div>
             )}
 
-            {tabIndex === 4 && (
+            {tabIndex === 5 && (
               <div>
                 <h5>
                   <span>Junior Angular Developer</span>

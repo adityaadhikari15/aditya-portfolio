@@ -1,0 +1,73 @@
+.carousel {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  &:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 60s linear infinite;
+  ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 8px 0;
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 120px;
+    font-size: var(--fz-xs);
+    text-align: center;
+    color: var(--light-slate);
+  }
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  background: white;
+  i {
+    font-size: 30px;
+    color: #112240;
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+// No movement for visitors who ask for less: show every skill in a grid.
+@media (prefers-reduced-motion: reduce) {
+  .carousel {
+    mask-image: none;
+  }
+  .track {
+    width: auto;
+    animation: none;
+    ul {
+      flex-wrap: wrap;
+      row-gap: 20px;
+    }
+    ul[aria-hidden] {
+      display: none;
+    }
+  }
+}

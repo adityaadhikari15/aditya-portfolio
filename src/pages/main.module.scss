@@ -1,47 +1,109 @@
 .landing_page {
   // padding-top: 2rem;
-  margin-top: 40px;
+  margin-top: 0;
   @media screen and (min-width: 768px) {
-    margin-top: 40px;
-    // padding-top: 0;
-    .about_section {
-      display: flex;
-      flex-direction: row !important;
-      gap: 32px;
-      .personal_image_wrapper {
-        position: relative;
-        max-width: 300px;
-        // height: 100%;
-        img {
-          object-fit: cover;
-          opacity: 1;
-          bottom: 0;
-          height: auto;
-          left: 0;
-          margin: 0;
-          max-width: none;
-          padding: 0;
-          right: 0;
-          top: 0;
-          width: 100%;
-          border-radius: 8px;
-        }
-      }
-    }
   }
   // padding-bottom: 6rem;
   .hero_section {
     display: flex;
+    flex-direction: column;
     justify-content: center;
-    align-items: center;
-    min-height: 70vh;
-    .my_techs {
-      display: flex;
-      gap: 16px;
-      margin-top: 32px;
-      img {
-        // width: 50px;
+    align-items: flex-start;
+    gap: 32px;
+    min-height: calc(100vh - 72px);
+    padding: 48px 0;
+    @media (min-width: 992px) {
+      flex-direction: row-reverse;
+      justify-content: space-between;
+      align-items: center;
+      gap: 48px;
+    }
+    .hero_photo {
+      align-self: center;
+      width: 180px;
+      height: 180px;
+      flex-shrink: 0;
+      object-fit: cover;
+      border: 2px solid var(--primary-color);
+      border-radius: 50%;
+      @media (min-width: 992px) {
+        width: 280px;
+        height: 340px;
+        border-radius: 16px;
       }
+    }
+    .hero_note {
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    background: radial-gradient(
+      closest-side,
+      rgba(100, 255, 218, 0.07),
+      transparent
+    );
+    p {
+      margin: 0;
+    }
+    .hero_kicker {
+      font-family: monospace;
+      color: var(--primary-color);
+      margin-bottom: 16px;
+    }
+    .hero_name {
+      margin: 0;
+      font-size: clamp(40px, 6vw, 60px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .hero_tagline {
+      max-width: none;
+      margin-top: 8px;
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .hero_text {
+      margin-top: 28px;
+      font-size: 17px;
+    }
+    .hero_proof {
+      margin-top: 16px;
+      font-size: 14px;
+      span {
+        color: #f5a14a;
+      }
+      a {
+        color: var(--lightest-slate);
+      }
+    }
+    .hero_stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 520px;
+      margin: 28px 0 0;
+      li {
+        color: var(--light-slate);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--primary-color);
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+      }
+    }
+    .hero_actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 16px;
     }
   }
   .intro_img {
@@ -50,35 +112,6 @@
   section {
     max-width: 900px;
   }
-  .about_section {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    .about_section_desc {
-      order: 1;
-    }
-    .personal_image_wrapper {
-      order: 0;
-      position: relative;
-      max-width: 300px;
-      margin: auto;
-      img {
-        object-fit: cover;
-        opacity: 1;
-        bottom: 0;
-        height: auto;
-        left: 0;
-        margin: 0;
-        max-width: none;
-        padding: 0;
-        right: 0;
-        top: 0;
-        width: 100%;
-        border-radius: 8px;
-      }
-    }
-  }
-
   .my_clients {
     margin-top: 90px;
     ul {
@@ -94,39 +127,13 @@
       }
     }
   }
-  .skills_list {
-    ul {
-      list-style: none;
-      display: flex;
-      gap: 32px;
-      flex-wrap: wrap;
-      justify-content: center;
-      li {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background-color: white;
-        width: 100px;
-        height: 100px;
-        border-radius: 6px;
-        transition: all 0.6s;
-        box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.05),
-          0 0 3px 0 rgba(0, 0, 0, 0.1);
-        text-align: center !important;
-        img {
-          height: 32px;
-        }
-        .skill_name {
-          font-size: 15px;
-          color: black;
-          font-weight: 600;
-          margin-top: 12px;
-        }
-      }
-    }
-  }
   p {
     margin: 20px 0px 0px;
     max-width: 600px;
   }
+}
+
+// Paragraph spacing above is for running text; components set their own.
+.landing_page section p {
+  max-width: none;
 }
