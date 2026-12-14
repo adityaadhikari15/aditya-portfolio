@@ -20,14 +20,6 @@ export default function App({ Component, pageProps }: AppProps) {
   const metaImage = `/assets/images/logo.svg`;
   const url = `https://adityaadhikari.in/`;
 
-  const openResume = () => {
-    window.open("/resume.pdf", "_blank", "noopener, noreferrer");
-  };
-
-  const mailTo = () => {
-    window.location.href = "mailto:adityaadhikari15@gmail.com";
-  };
-
   return (
     <div>
       <Script
@@ -82,18 +74,9 @@ export default function App({ Component, pageProps }: AppProps) {
               <img src="/assets/images/upwork.svg" width={18} alt="" />
               Upwork
             </a>
-            <button
-              className="button--primary mt-0  px-3 py-1 fs-13px"
-              onClick={openResume}
-            >
-              <i className="pi pi-download mr-8px "></i>Resume
-            </button>
             <Link className="nav-hire" href="/#hire_me">
               Hire me
             </Link>
-            {/* <button className="button--primary fs-13px mt-0  px-3 py-1">
-              Resume
-            </button> */}
           </div>
         </nav>
       </header>
@@ -107,18 +90,6 @@ export default function App({ Component, pageProps }: AppProps) {
             <ul className="center">
               <li>
                 <a
-                  href="https://api.whatsapp.com/send?phone=919873978779&amp;text=Hey"
-                  aria-label="Whatapp"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <div>
-                    <img src="/assets/images/whatsapp.svg" width={20} />
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a
                   href="https://github.com/adityaadhikari15"
                   aria-label="GitHub"
                   target="_blank"
@@ -126,18 +97,6 @@ export default function App({ Component, pageProps }: AppProps) {
                 >
                   <div>
                     <img src="/assets/images/github.svg" width={20} />
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.instagram.com/adityaadhikari1993/"
-                  aria-label="Instagram"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <div>
-                    <img src="/assets/images/instagram.svg" width={20} />
                   </div>
                 </a>
               </li>
@@ -173,18 +132,6 @@ export default function App({ Component, pageProps }: AppProps) {
         <ul>
           <li>
             <a
-              href="https://api.whatsapp.com/send?phone=919873978779&amp;text=Hey"
-              aria-label="Whatapp"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div>
-                <img src="/assets/images/whatsapp.svg" width={20} />
-              </div>
-            </a>
-          </li>
-          <li>
-            <a
               href="https://github.com/adityaadhikari15"
               aria-label="GitHub"
               target="_blank"
@@ -192,18 +139,6 @@ export default function App({ Component, pageProps }: AppProps) {
             >
               <div>
                 <img src="/assets/images/github.svg" width={20} />
-              </div>
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://www.instagram.com/adityaadhikari1993/"
-              aria-label="Instagram"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div>
-                <img src="/assets/images/instagram.svg" width={20} />
               </div>
             </a>
           </li>
@@ -225,15 +160,6 @@ export default function App({ Component, pageProps }: AppProps) {
               rel="noopener noreferrer"
             >
               <img src="/assets/images/upwork.svg" width={20} />
-            </a>
-          </li>
-        </ul>
-      </div>
-      <div className="fixed-side-bar right">
-        <ul>
-          <li>
-            <a href="mailto:adityaadhikari15@gmail.com">
-              adityaadhikari15@gmail.com
             </a>
           </li>
         </ul>

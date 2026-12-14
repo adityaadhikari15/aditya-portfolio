@@ -36,8 +36,10 @@ const Choice = ({
   </fieldset>
 );
 
-// Nothing is sent from this page: it writes a message for the visitor to send
-// from their own WhatsApp or email.
+const upworkProfile = "https://www.upwork.com/freelancers/adityaadhikari";
+
+// Nothing is sent from this page: it writes a message for the visitor to copy
+// and send on Upwork. No direct contact details are shown, per Upwork's terms.
 export const StartProject = ({
   need,
   onNeedChange,
@@ -49,6 +51,7 @@ export const StartProject = ({
   const [timing, setTiming] = useState("");
   const [name, setName] = useState("");
   const [details, setDetails] = useState("");
+  const [copied, setCopied] = useState(false);
 
   const message = [
     `Hi Aditya${name ? `, this is ${name}` : ""}.`,
@@ -60,13 +63,21 @@ export const StartProject = ({
     .filter(Boolean)
     .join("\n");
 
-  const text = encodeURIComponent(message);
+  const copyMessage = async () => {
+    try {
+      await navigator.clipboard.writeText(message);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   return (
     <div>
       <SectionHeading
         title="Start your project"
-        text="Answer three quick questions and send me the message."
+        text="Answer three quick questions, copy the message and send it to me on Upwork."
       />
       <div className={ComponentStyles.form}>
         <Choice
@@ -105,34 +116,28 @@ export const StartProject = ({
         <div className={ComponentStyles.send}>
           <a
             className="button--primary button-solid"
-            href={`https://api.whatsapp.com/send?phone=919873978779&text=${text}`}
+            href={upworkProfile}
             target="_blank"
             rel="noopener noreferrer"
           >
-            <i className="pi pi-whatsapp mr-8px" aria-hidden="true" />
-            Send on WhatsApp
+            <i className="pi pi-external-link mr-8px" aria-hidden="true" />
+            Hire me on Upwork
           </a>
-          <a
+          <button
+            type="button"
             className="button--primary"
-            href={`mailto:adityaadhikari15@gmail.com?subject=${encodeURIComponent("Project enquiry")}&body=${text}`}
+            onClick={copyMessage}
+            aria-live="polite"
           >
-            <i className="pi pi-envelope mr-8px" aria-hidden="true" />
-            Send by email
-          </a>
+            <i
+              className={`pi ${copied ? "pi-check" : "pi-copy"} mr-8px`}
+              aria-hidden="true"
+            />
+            {copied ? "Copied" : "Copy my message"}
+          </button>
         </div>
         <p className={ComponentStyles.other}>
-          Prefer a contract with payment protection?{" "}
-          <a
-            href="https://www.upwork.com/freelancers/adityaadhikari"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Hire me on Upwork ↗
-          </a>{" "}
-          ·{" "}
-          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-            Download my resume
-          </a>
+          Contracts on Upwork come with payment protection for both of us.
         </p>
         <p className={ComponentStyles.other}>
           <span className="pulse"></span>&nbsp;&nbsp;Available for work · New
