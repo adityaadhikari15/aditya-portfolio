@@ -1,6 +1,31 @@
+// One box at the edge of a project's flow diagram.
+export type FlowNode = {
+  name: string;
+  detail?: string;
+  // A brand logo from Simple Icons (cdn.simpleicons.org/<logo>), or else
+  // a PrimeIcons name such as "calendar".
+  logo?: string;
+  icon?: string;
+};
+
+// The animated diagram on a project's page: who uses it or what feeds it
+// on the left, what I built and the tech behind each part in the middle,
+// and the services I integrated on the right.
+export type Flow = {
+  // What I did, shown above the diagram.
+  text: string;
+  core: string;
+  // My role, under the product's name.
+  role: string;
+  built: { name: string; techs: string[] }[];
+  left: { label: string; nodes: FlowNode[] };
+  right: { label: string; nodes: FlowNode[] };
+};
+
 export type Project = {
   // Address of the project's own page: /projects/<slug>
   slug: string;
+  flow?: Flow;
   // Only set for a site visitors can safely be sent to.
   link?: string;
   // Show `link` itself, live, in place of the image.
@@ -26,6 +51,41 @@ export type Project = {
 export const Projects: Project[] = [
   {
     slug: "yult",
+    flow: {
+      text: "I'm the sole developer on Yult. I built every app, the NestJS API behind them, and the integrations with AI, payments, messaging and hosting.",
+      core: "Yult",
+      role: "Sole developer: I built all of it",
+      built: [
+        { name: "Hotel and POS app", techs: ["Angular", "PrimeNG", "RxJS"] },
+        { name: "Backend API", techs: ["NestJS", "MongoDB", "Vitest"] },
+        { name: "AI assistant", techs: ["Gemini"] },
+        { name: "Booking engine", techs: ["Next.js", "React", "PrimeReact"] },
+        { name: "Admin panel", techs: ["Angular", "PrimeNG", "CoreUI"] },
+        { name: "Website", techs: ["Next.js", "React", "Sass"] },
+      ],
+      left: {
+        label: "Who uses it",
+        nodes: [
+          { name: "Front desk", detail: "Property management", icon: "calendar" },
+          { name: "Restaurant", detail: "Point of sale", icon: "shopping-cart" },
+          { name: "Guests", detail: "Booking engine", icon: "user" },
+          { name: "Platform admin", detail: "Admin panel", icon: "shield" },
+          { name: "Visitors", detail: "Website", icon: "globe" },
+        ],
+      },
+      right: {
+        label: "Services I integrated",
+        nodes: [
+          { name: "Gemini", detail: "AI assistant", logo: "googlegemini" },
+          { name: "Razorpay", detail: "Payment gateway", logo: "razorpay" },
+          { name: "Stripe", detail: "Payment gateway", logo: "stripe" },
+          { name: "WhatsApp", detail: "Messaging", logo: "whatsapp" },
+          { name: "MongoDB", detail: "Database", logo: "mongodb" },
+          { name: "Cloudflare", detail: "Hosting", logo: "cloudflare" },
+          { name: "Oracle Cloud", detail: "Cloud servers", icon: "cloud" },
+        ],
+      },
+    },
     role: "Sole Developer",
     myPart: [
       "Build every app and the API behind them",
@@ -182,6 +242,70 @@ export const Projects: Project[] = [
   },
   {
     slug: "jarvis-analytics",
+    flow: {
+      text: "I designed and built Jarvis on my own: the web app, the API, the data pipeline from upload to dashboard, and the AI chat and briefings, with guardrails and personal-data redaction.",
+      core: "Jarvis",
+      role: "Sole developer: I designed and built it",
+      built: [
+        {
+          name: "Web app",
+          techs: ["React", "TypeScript", "Tailwind", "Recharts"],
+        },
+        { name: "API", techs: ["Node.js", "Express"] },
+        { name: "Data model", techs: ["PostgreSQL", "Prisma"] },
+        { name: "Background jobs", techs: ["BullMQ", "Redis"] },
+        {
+          name: "Data pipeline",
+          techs: ["Cloud Functions", "Pub/Sub", "BigQuery"],
+        },
+        { name: "AI chat and briefings", techs: ["Gemini", "Claude API"] },
+      ],
+      left: {
+        label: "Data in",
+        nodes: [
+          { name: "Shopify", detail: "Store connection", logo: "shopify" },
+          {
+            name: "Sales files",
+            detail: "CSV and Excel uploads",
+            icon: "file-excel",
+          },
+          {
+            name: "Ad data files",
+            detail: "CSV and Excel uploads",
+            icon: "chart-line",
+          },
+          { name: "Team", detail: "Google login and invites", icon: "users" },
+        ],
+      },
+      right: {
+        label: "Services I integrated",
+        nodes: [
+          {
+            name: "BigQuery",
+            detail: "Data warehouse",
+            logo: "googlebigquery",
+          },
+          {
+            name: "Google Cloud",
+            detail: "File processing",
+            logo: "googlecloud",
+          },
+          {
+            name: "Gemini",
+            detail: "AI chat and briefings",
+            logo: "googlegemini",
+          },
+          {
+            name: "Claude API",
+            detail: "AI chat and briefings",
+            logo: "anthropic",
+          },
+          { name: "Supabase", detail: "Database", logo: "supabase" },
+          { name: "Redis", detail: "Job queue", logo: "redis" },
+          { name: "Resend", detail: "Email", logo: "resend" },
+        ],
+      },
+    },
     role: "Sole Developer",
     myPart: [
       "Designed and built the product: web app, API, data pipeline and AI chat",

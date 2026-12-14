@@ -3,6 +3,7 @@ import Head from "next/head";
 import Link from "next/link";
 import { Gallery } from "@/components/my-projects/gallery";
 import { Project, Projects } from "@/components/my-projects/projects-list";
+import { ProjectFlow } from "@/components/project-flow/project-flow";
 import GalleryStyles from "@/components/my-projects/my-projects.module.scss";
 import PageStyles from "./project.module.scss";
 
@@ -34,6 +35,14 @@ export default function ProjectPage({ project }: { project: Project }) {
       <div className={`${GalleryStyles.my_projects} ${PageStyles.gallery}`}>
         <Gallery key={project.slug} project={project} />
       </div>
+
+      {project.flow && (
+        <>
+          <h2>How I built it</h2>
+          <p>{project.flow.text}</p>
+          <ProjectFlow key={project.slug} flow={project.flow} />
+        </>
+      )}
 
       {project.myPart && (
         <>

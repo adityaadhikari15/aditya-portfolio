@@ -1,0 +1,436 @@
+// A three-column diagram on wide screens (people and data in, the product,
+// services out), stacked on narrow ones. Items carry --i, their position in
+// their list, to stagger the animations.
+
+$mint: #64ffda;
+$node-width: 250px;
+
+.flow {
+  position: relative;
+  display: grid;
+  margin: 24px 0 8px;
+  padding: 28px 20px;
+  overflow: hidden;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 24px;
+  background: radial-gradient(
+      ellipse 70% 60% at 50% 55%,
+      rgba(17, 34, 64, 0.95),
+      transparent 75%
+    ),
+    #0a192f;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "llabel"
+    "lnodes"
+    "llink"
+    "core"
+    "rlink"
+    "rlabel"
+    "rnodes";
+
+  // A soft glow behind the product box that slowly brightens and dims.
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    top: 50%;
+    width: 70%;
+    height: 70%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgba($mint, 0.13), transparent);
+    animation: breathe 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @media (min-width: 1000px) {
+    // Wider than the text column, but clear of the fixed side bar.
+    margin-inline: calc(50% - min(540px, 50vw - 100px));
+    padding: 40px 32px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "llabel core rlabel"
+      "lnodes core rnodes";
+  }
+}
+
+.label,
+.nodes,
+.core,
+.link {
+  position: relative;
+  z-index: 1;
+}
+
+.label {
+  margin: 0 0 14px;
+  color: var(--primary-color);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  @media (min-width: 1000px) {
+    width: min(#{$node-width}, 100%);
+  }
+}
+
+.left_label {
+  grid-area: llabel;
+}
+
+.right_label {
+  grid-area: rlabel;
+  margin-top: 4px;
+  @media (min-width: 1000px) {
+    justify-self: end;
+    margin-top: 0;
+  }
+}
+
+.nodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+  margin: 0;
+  &.left {
+    grid-area: lnodes;
+  }
+  &.right {
+    grid-area: rnodes;
+  }
+
+  @media (min-width: 1000px) {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: 12px;
+    li {
+      display: flex;
+      align-items: center;
+    }
+    &.right li {
+      flex-direction: row-reverse;
+    }
+  }
+}
+
+.node {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  height: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 12px;
+  background: #112240;
+  @media (min-width: 1000px) {
+    flex: 0 1 $node-width;
+    height: auto;
+  }
+}
+
+.icon {
+  display: grid;
+  flex: 0 0 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba($mint, 0.12);
+  color: var(--primary-color);
+  img {
+    width: 20px;
+    height: 20px;
+  }
+  &.logo {
+    background: #fff;
+  }
+  i {
+    font-size: 16px;
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+  strong {
+    color: var(--lightest-slate);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  small {
+    color: var(--slate);
+    font-size: 12px;
+  }
+}
+
+// The line from a box to the product, and the dot that runs along it.
+.wire {
+  display: none;
+  @media (min-width: 1000px) {
+    position: relative;
+    display: block;
+    flex: 1 0 24px;
+    height: 1px;
+    .left & {
+      transform-origin: left center;
+      background: linear-gradient(90deg, rgba($mint, 0.1), rgba($mint, 0.45));
+    }
+    .right & {
+      transform-origin: right center;
+      background: linear-gradient(270deg, rgba($mint, 0.1), rgba($mint, 0.45));
+    }
+  }
+}
+
+.pulse {
+  position: absolute;
+  inset: 0;
+  animation: travel-across 3.2s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * -0.9s);
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 7px;
+    height: 7px;
+    margin: -3.5px 0 0 -3.5px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    box-shadow: 0 0 10px 2px rgba($mint, 0.55);
+  }
+}
+
+// On narrow screens, a short vertical line joins each list to the product.
+.link {
+  display: block;
+  justify-self: center;
+  width: 1px;
+  height: 40px;
+  margin: 14px 0;
+  transform-origin: top center;
+  background: linear-gradient(180deg, rgba($mint, 0.1), rgba($mint, 0.45));
+  .pulse {
+    animation-name: travel-down;
+    &::before {
+      top: 0;
+      left: 50%;
+      margin: -3.5px 0 0 -3.5px;
+    }
+  }
+  @media (min-width: 1000px) {
+    display: none;
+  }
+}
+
+.left_link {
+  grid-area: llink;
+}
+
+// Brighter towards the product, which is above it.
+.right_link {
+  grid-area: rlink;
+  background: linear-gradient(0deg, rgba($mint, 0.1), rgba($mint, 0.45));
+}
+
+// The product, my role, and each part I built with its tech.
+.core {
+  display: flex;
+  grid-area: core;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px;
+  border: 1px solid rgba($mint, 0.3);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #13284a, #0e1f3b);
+  box-shadow: 0 20px 60px -24px rgba($mint, 0.3);
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+  }
+
+  li {
+    padding: 10px 12px;
+    border: 1px solid var(--lightest-navy);
+    border-radius: 10px;
+    background: rgba(10, 25, 47, 0.55);
+    // One part lights up at a time, a second each, then round again.
+    animation: ping calc(var(--count, 8) * 1s) ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * 1s);
+    strong {
+      display: block;
+      color: var(--lightest-slate);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+  }
+
+  @media (max-width: 480px) {
+    padding: 16px;
+    ul {
+      gap: 8px;
+    }
+    li {
+      padding: 8px 10px;
+    }
+  }
+
+  @media (max-width: 359px) {
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+.techs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+  span {
+    padding: 1px 7px;
+    border: 1px solid rgba($mint, 0.2);
+    border-radius: 999px;
+    background: rgba($mint, 0.07);
+    color: var(--primary-color);
+    font-size: 11px;
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+}
+
+.core_name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 4px;
+  color: var(--lightest-slate);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  i {
+    color: var(--primary-color);
+    font-size: 20px;
+  }
+}
+
+.core_role {
+  margin: 0 0 16px;
+  color: var(--slate);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+// Entrance: hidden while waiting to scroll into view, then animated in.
+.flow[data-state="waiting"] {
+  .label {
+    opacity: 0;
+  }
+  .left .node {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  .right .node {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  .wire {
+    transform: scaleX(0);
+  }
+  .link {
+    transform: scaleY(0);
+  }
+  .core {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  .core li {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.flow[data-state="shown"] {
+  .label {
+    transition: opacity 0.5s ease;
+  }
+  .node {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transition-delay: calc(var(--i, 0) * 70ms + 150ms);
+  }
+  .wire,
+  .link {
+    transition: transform 0.6s ease;
+    transition-delay: calc(var(--i, 0) * 70ms + 450ms);
+  }
+  .core {
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .core li {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    transition-delay: calc(var(--i, 0) * 60ms + 300ms);
+  }
+}
+
+@keyframes travel-across {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes travel-down {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes ping {
+  0%,
+  14%,
+  100% {
+    border-color: var(--lightest-navy);
+    box-shadow: none;
+  }
+  5% {
+    border-color: rgba($mint, 0.55);
+    box-shadow: 0 0 18px -4px rgba($mint, 0.45);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    display: none;
+  }
+  .flow::before,
+  .core li {
+    animation: none;
+  }
+  .flow[data-state] * {
+    transition: none !important;
+  }
+}
